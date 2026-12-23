@@ -227,7 +227,7 @@ Pass a heredoc list to the `files:` input (one path per line). All files are pro
 If the surrounding workflow already installs Java (for example, for a Maven build), you can opt out of the action's own `actions/setup-java` step. Composite-action inputs are strings, so use the quoted `'false'`, not the YAML boolean:
 
 ```yaml
-- uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78  # v6.2.0
+- uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
   with:
     distribution: temurin
     java-version: '21'
@@ -247,7 +247,8 @@ If the surrounding workflow already installs Java (for example, for a Maven buil
 
 - **`Failed to download …`** — verify the `nrg-version` you passed exists at <https://github.com/nanolaba/readme-generator/releases>. The default `latest` resolves via the GitHub API; rate-limit pressure is mitigated by the workflow's `github.token`, but a private fork without that token will hit the 60-requests/hour ceiling.
 - **`nrg.jar not found inside …`** — the upstream release zip layout changed. Open an issue at <https://github.com/nanolaba/readme-generator/issues> with the version you tried and your runner OS.
-- **Windows runner: `unzip: command not found`** — git-bash on `windows-latest` ships `unzip`, but rare images don't. Workaround: precede the action with a step that installs it (e.g. `choco install unzip`).
+- **Windows runner: `unzip: command not found` or `sha256 mismatch`** — bugs of the action up to `v1.4`, fixed in `v1.4.1`. Workflows on `@v1` get the fix by themselves; update a pin to `@v1.4` or to a commit SHA.
+- **`Neither unzip nor jar … is on PATH`** — the release zip is unpacked with `unzip` or, where the runner image has none, with the `jar` tool of the JDK. The error means that `setup-java: 'false'` is set and the Java on the runner is a JRE: install a JDK or `unzip` in an earlier step, or let the action set up Java.
 - **`mode: check` works locally but fails in CI** — almost always line-ending drift on a `windows-latest` checkout. Add a `.gitattributes` with `* text=auto eol=lf` and re-commit the regenerated files.
 
 ## Maintainers
