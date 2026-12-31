@@ -26,7 +26,7 @@ jobs:
       - uses: nanolaba/nrg-action@cdd3140f9895eb68b83cc37b3b6e774741b0d857  # v1
         with:
           file: README.src.md
-          nrg-version: '1.4'
+          nrg-version: '1.5'
       - name: Commit regenerated READMEs
         run: |
           paths=("README.md" "README.*.md" ":(exclude)README.src.md")
@@ -50,4 +50,4 @@ jobs:
         with:
           file: README.src.md
           mode: check
-          nrg-version: '1.4'
+          nrg-version: '1.5'

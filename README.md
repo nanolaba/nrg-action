@@ -32,9 +32,9 @@ Full secure-by-default example: [`examples/recommended.yml`](./examples/recommen
 | `mode` | Operation mode: `generate`, `check`, or `validate`. | `generate` |
 | `check-paths` | Multi-line list of glob patterns (one per line) limiting which generated outputs `mode: check` compares against on-disk files. Requires `mode: check`. | — |
 | `root` | Directory the templates are confined to: imports, descriptors and output files must stay inside it. Needs NRG `v1.3` or newer. | nearest ancestor with `.git` |
-| `sandbox` | `'true'` for templates you do not trust — for example on `pull_request` from forks: templates cannot read environment variables and remote imports are refused. Needs NRG `v1.4` or newer. | `'false'` |
+| `sandbox` | `'true'` for templates you do not trust — for example on `pull_request` from forks: templates cannot read environment variables and remote imports are refused. Needs NRG `v1.4`; use `v1.5` or newer, which closes [gaps in the restrictions](https://github.com/nanolaba/readme-generator/security/advisories/GHSA-6v5c-gm36-jv5r). | `'false'` |
 | `stale-translations-base` | Git revision to compare the templates with, e.g. `${{ github.event.pull_request.base.sha }}`. The step fails when some languages changed since it and others did not (an outdated translation). Needs `fetch-depth: 0` on checkout and NRG `v1.4` or newer. | — |
-| `nrg-version` | NRG release tag (e.g. `v1.4`) or `latest`. | `latest` |
+| `nrg-version` | NRG release tag (e.g. `v1.5`) or `latest`. | `latest` |
 | `nrg-sha256` | Expected sha256 of the downloaded release zip; a mismatch fails the run before the jar is executed. Use with a fixed `nrg-version`. | — |
 | `java-version` | JDK version for `actions/setup-java`. Ignored when `setup-java=false`. | `17` |
 | `java-distribution` | JDK distribution for `actions/setup-java`. | `temurin` |
@@ -90,7 +90,7 @@ jobs:
       - uses: nanolaba/nrg-action@cdd3140f9895eb68b83cc37b3b6e774741b0d857  # v1
         with:
           file: README.src.md
-          nrg-version: '1.4'
+          nrg-version: '1.5'
       - name: Commit regenerated READMEs
         run: |
           paths=("README.md" "README.*.md" ":(exclude)README.src.md")
@@ -114,7 +114,7 @@ jobs:
         with:
           file: README.src.md
           mode: check
-          nrg-version: '1.4'
+          nrg-version: '1.5'
 ```
 
 See [`examples/recommended.yml`](./examples/recommended.yml).
@@ -140,8 +140,8 @@ Pinning the action to a SHA does not pin the NRG jar the action downloads and ru
 - uses: nanolaba/nrg-action@cdd3140f9895eb68b83cc37b3b6e774741b0d857  # v1
   with:
     file: README.src.md
-    nrg-version: '1.4'
-    nrg-sha256: ff9ccd7efee599299c4d02f847a36bb3c3471720722837b0d87a56f039aff38a
+    nrg-version: '1.5'
+    nrg-sha256: 017e190aec41bf7f4f60dd91b448b156074969917fc34576fdcc6c5647a5aa25
 ```
 
 ### Validate-only
@@ -164,7 +164,7 @@ jobs:
         with:
           file: README.src.md
           mode: validate
-          nrg-version: '1.4'
+          nrg-version: '1.5'
 ```
 
 See [`examples/check-on-pr.yml`](./examples/check-on-pr.yml) for a `mode: check` variant.
@@ -193,7 +193,7 @@ jobs:
         uses: nanolaba/nrg-action@cdd3140f9895eb68b83cc37b3b6e774741b0d857  # v1
         with:
           file: README.src.md
-          nrg-version: '1.4'
+          nrg-version: '1.5'
       - uses: peter-evans/create-pull-request@v6
         with:
           commit-message: 'docs: regenerate README from src'
