@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: nanolaba/nrg-action@cdd3140f9895eb68b83cc37b3b6e774741b0d857  # v1
+      - uses: nanolaba/nrg-action@045632e8aae05e28c4a5a897dd54bf97171d5cd5  # v1
         with:
           file: README.src.md
           mode: check
